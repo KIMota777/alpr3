@@ -1,0 +1,184 @@
+﻿Сведения о компонентах
+
+Код учебного приложения поставляется с исходными текстами на условиях GNU AGPL v3,
+см. licenses/AGPL-3.0.txt. Сторонние компоненты сохраняют свои лицензии.
+
+models/car.onnx — Ultralytics YOLOv8n, COCO, экспорт inference4j (AGPL-3.0).
+https://huggingface.co/inference4j/yolov8n
+https://huggingface.co/inference4j/yolov8n/resolve/main/model.onnx
+https://github.com/ultralytics/ultralytics
+SHA-256 65158DAD735BE799C2466FA15E260C09558080BD530B42A8D0C3D1B419AFD8B5
+
+models/plate.onnx — ankandrew, Open Image Models, yolo-v9-t-640-license-plate-end2end.
+https://github.com/ankandrew/open-image-models
+https://github.com/ankandrew/open-image-models/releases/download/assets/yolo-v9-t-640-license-plates-end2end.onnx
+Лицензия проекта MIT, см. licenses/open-image-models.txt.
+SHA-256 C3C1026CA7D0585DD88084D68182DD897113712FA734AE1557CA70174440C076
+
+Фотографии в examples предоставлены авторами на Wikimedia Commons. В metadata.csv для каждого файла
+приведены автор, название, исходный адрес, версия лицензии и ссылка на неё. Использованы оригиналы
+или уменьшенные копии Wikimedia. Производные иллюстрации соответствующих фотографий содержат
+кадрирование, выравнивание, уменьшение или рамки. На них сохраняется лицензия исходного снимка,
+включая условия ShareAlike, где они применимы. Источники снимков перечислены ниже.
+
+В переносимой сборке использован стандартный пакет Python 3.12.10 для Windows x64 с python.org.
+Настроен путь к библиотекам в python312._pth. Лицензия Python — runtime/LICENSE.txt.
+Библиотеки поставлены из бинарных колёс PyPI. Лицензии и уведомления входят в runtime/packages,
+в том числе в каталоги *.dist-info, cv2 и onnxruntime. Пакеты и исходный код доступны на страницах
+https://pypi.org/project/numpy/1.26.4/
+https://pypi.org/project/opencv-python-headless/4.11.0.86/
+https://pypi.org/project/pillow/11.3.0/
+https://pypi.org/project/onnxruntime/1.22.1/
+
+--- Wikimedia Commons, папка examples ---
+
+xmas.jpg — Christmas tour of Estonia Russian license plate.jpg
+Petr Magera, CC BY 2.0   https://creativecommons.org/licenses/by/2.0/
+https://commons.wikimedia.org/wiki/File:Christmas_tour_of_Estonia_Russian_license_plate.jpg
+
+white.jpg — Moscow, VAZ-21099 white, Sept 2025 01.jpg
+Retired electrician, CC0   https://creativecommons.org/publicdomain/zero/1.0/
+https://commons.wikimedia.org/wiki/File:Moscow,_VAZ-21099_white,_Sept_2025_01.jpg
+
+petersburg.jpg — Lada VAZ-2107 am 03.08.2019 in Sankt Petersburg.jpg
+Fototrommer, CC BY 4.0   https://creativecommons.org/licenses/by/4.0/
+https://commons.wikimedia.org/wiki/File:Lada_VAZ-2107_am_03.08.2019_in_Sankt_Petersburg.jpg
+
+actyon.jpg — SsangYong Actyon, RU, WAW(1).jpg
+Raf24~commonswiki, CC BY-SA 4.0   https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:SsangYong_Actyon,_RU,_WAW(1).jpg
+
+actyon2.jpg — SsangYong Actyon, RU, WAW(2).jpg
+Raf24~commonswiki, CC BY-SA 4.0   https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:SsangYong_Actyon,_RU,_WAW(2).jpg
+
+pickup.jpg — UAZ Pickup (2).jpg
+Андрей Москаленко, CC0   https://creativecommons.org/publicdomain/zero/1.0/
+https://commons.wikimedia.org/wiki/File:UAZ_Pickup_(2).jpg
+
+nova.jpg — Lada Nova1.jpg
+Jan Voigtmann (FastPhive) from Chemnitz, Germany, CC BY 2.0   https://creativecommons.org/licenses/by/2.0/
+https://commons.wikimedia.org/wiki/File:Lada_Nova1.jpg
+
+toyota.jpg — 4373 Russian license plate Toyota car.jpg
+Rakoon, CC0   https://creativecommons.org/publicdomain/zero/1.0/
+https://commons.wikimedia.org/wiki/File:4373_Russian_license_plate_Toyota_car.jpg
+
+silver.jpg — 2012 VAZ 210740 silver front.jpg
+Throwawayacc222, CC0   https://creativecommons.org/publicdomain/zero/1.0/
+https://commons.wikimedia.org/wiki/File:2012_VAZ_210740_silver_front.jpg
+
+granta.jpg — Newladagranta2.jpg
+KIRIK 12, CC BY-SA 4.0   https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:Newladagranta2.jpg
+
+lada.jpg — Lada 110-VAZ-2110 (4713570255).jpg
+Dmitry Terekhov from Odintsovo, Russian Federation, CC BY-SA 2.0   https://creativecommons.org/licenses/by-sa/2.0/
+https://commons.wikimedia.org/wiki/File:Lada_110-VAZ-2110_(4713570255).jpg
+
+golf1.jpg — Volkswagen Golf Mk6 3-door hatchback (1).jpg
+Antonio Kless, CC BY-SA 4.0   https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:Volkswagen_Golf_Mk6_3-door_hatchback_(1).jpg
+
+jeep.jpg — Jeep Wagoneer Retro-Minsk 2012.jpg
+Филиппов Сергей, CC BY-SA 3.0   https://creativecommons.org/licenses/by-sa/3.0/
+https://commons.wikimedia.org/wiki/File:Jeep_Wagoneer_Retro-Minsk_2012.jpg
+
+gaz.jpg — Moscow, Rochdelskaya Street, Volga GAZ-21 (22146436426).jpg
+Gennady Grachev from Moscow, Russia, CC BY 2.0   https://creativecommons.org/licenses/by/2.0/
+https://commons.wikimedia.org/wiki/File:Moscow,_Rochdelskaya_Street,_Volga_GAZ-21_(22146436426).jpg
+
+m2140.jpg — Moscow Moskvitch-2140 green (17478618848).jpg
+Artem Svetlov from Moscow, Russia, CC BY 2.0   https://creativecommons.org/licenses/by/2.0/
+https://commons.wikimedia.org/wiki/File:Moscow_Moskvitch-2140_green_(17478618848).jpg
+
+car.jpg — Yakitoriya delivery car.jpg
+Stolbovsky, CC BY-SA 3.0   https://creativecommons.org/licenses/by-sa/3.0/
+https://commons.wikimedia.org/wiki/File:Yakitoriya_delivery_car.jpg
+
+--- Модель распознавания символов ---
+
+--- Исходный распознаватель EasyOCR ---
+
+models/english_g2.onnx — EasyOCR english_g2 (JaidedAI), экспорт iText Research в ONNX.
+Лицензия Apache 2.0, см. licenses/EasyOCR-LICENSE.txt. Исходные веса и алфавит
+https://github.com/JaidedAI/EasyOCR/releases/download/v1.3/english_g2.zip
+https://github.com/JaidedAI/EasyOCR/blob/master/easyocr/config.py
+Источник экспорта, сохранённого без изменения весов под коротким именем
+https://huggingface.co/itextresearch/itext-EasyOCR-english_g2/tree/5e08e3f45b2f0d55b953aa5ae913cdfbe4398b04
+SHA-256 cd944f5c1da6fca788ad393e219ec6e560dc5329d25662956162202cab282f80
+Для чтения используется только модуль распознавания EasyOCR. Модель CRAFT
+не требуется, так как координаты номера уже определены второй сетью YOLO.
+Подготовка вырезок и декодирование CTC реализованы в easy_reader.py.
+Для выполнения модели через ONNX Runtime пакет easyocr из PyPI не требуется.
+
+--- Основной режим «EasyOCR · номера РФ» ---
+
+models/local.onnx — первые четыре свёрточных слоя и промежуточные операции
+из англоязычного EasyOCR english_g2 (источник и лицензия выше). Мы сохранили
+веса, изменили размер входа и добавили объединение по вертикали MaxPool.
+https://github.com/JaidedAI/EasyOCR/blob/master/easyocr/model/vgg_model.py
+SHA-256 20983937afb0bb1b747228c1351c94cb521a37164ae2bd24d38c3aa63c817c96
+
+models/local_head.onnx — собственный блок чтения девяти позиций. Его обучили
+отдельно, без изменения весов YOLO и свёрточных слоёв EasyOCR. Выбор лучшей
+эпохи проводился на вырезках. См. training/README.md и training/train_local.py.
+SHA-256 91802612299869f72997c71e2b6cda1884b92a31f5cbf612445757814309ccb5
+
+Для обучения использованы изображения AUTO.RIA Numberplate Options Dataset,
+© 2018–2024 ARS Online OU, CC BY 4.0. Сборка AY000554, Car Plate OCR Dataset.
+https://huggingface.co/datasets/AY000554/Car_plate_OCR_dataset
+https://creativecommons.org/licenses/by/4.0/
+Имена и контрольные суммы 12 000 вырезок train приведены в training/index.csv.
+Исходные вырезки в архив программы не входят. При обучении мы меняли размер,
+цветность, геометрию, резкость и на части копий переставляли полоски с буквами.
+
+--- Серии AUTO.RIA ---
+
+Фотографии © 2018–2024 ARS Online OU. AUTO.RIA Numberplate Options Dataset.
+CC BY 4.0, см. data/road/license.txt и data/blind/license.txt.
+https://creativecommons.org/licenses/by/4.0/
+Разметка рамок в формате YOLO из раздела test набора str2hex, карточка Apache 2.0.
+https://huggingface.co/datasets/str2hex/Car_plate_detecting_dataset/tree/b31c638b8278d18b715a1694b4d2cf2a0388ff15
+Архив test.zip. Нумерация с единицы по порядку файлов test/images в каталоге ZIP.
+В data/road вошло 148 из первых 160 кадров. Исключено 11 нечитаемых или
+неоднозначных номеров и один транзитный знак другого формата.
+В data/blind вошло 94 из следующих 100 кадров (161–260). Исключены 5 неясных
+номеров и один точный дубль. Разметку зафиксировали до запуска распознавания.
+С предыдущими сериями нет совпадений целевых строк или SHA-256 снимков.
+
+В data/newtest вошло 93 из следующих 100 кадров (261–360). Исключены 6 неясных
+номеров и одна повторная строка. Условия использования приведены в data/newtest/license.txt.
+В трёх сериях выбрали крупнейшую из размеченных рамок и пересчитали её
+координаты в пиксели. Строки переписали с фотографий вручную. Исходные байты
+сохранены, расширения приведены к .jpg или .png по формату файла.
+В каждой папке labels.csv содержит имя в архиве, индекс, рамку, эталон и SHA-256.
+В excluded.csv указаны причины исключения. Скрипт download_test.py проверяет
+хеши и при необходимости восстанавливает недостающие фото этой серии.
+
+--- Дополнительные серии Wikimedia Commons ---
+
+Серия data/extra, 20 фотографий Wikimedia Commons. Использованы опубликованные
+версии шириной 1280 пикселей. Подписанные авторами снимки сохраняют исходные
+лицензии. Полный перечень страниц, имён, лицензий и ссылок для каждого файла
+находится в data/extra/labels.csv. Для e214 и e216 указана предположительная
+атрибуция из карточки Wikimedia. Рамки и строки размечены вручную.
+
+Серия data/dated, 4 фотографии. В data/dated/labels.csv для каждого снимка
+указаны страница Wikimedia Commons, автор, лицензия, дата съёмки по EXIF,
+дата публикации, версия файла, разметка и SHA-256. Даты съёмки — 2 и 15
+декабря 2026 года. Серия показана отдельно из-за малого числа наблюдений.
+
+s003.jpg — RG72, CC BY 4.0, оригинал
+https://commons.wikimedia.org/wiki/File:Kamioneto_VAZ-111_Oka_en_Tjumeno.jpg
+https://creativecommons.org/licenses/by/4.0/
+
+s053.jpg, s054.jpg и s002.jpg — Retired electrician, CC0
+https://creativecommons.org/publicdomain/zero/1.0/
+s053.jpg — оригинал
+https://commons.wikimedia.org/wiki/File:Moscow,_Arbat_55,_Gazelle_Next_bus,_Dec_2026_02.jpg
+s054.jpg — оригинал
+https://commons.wikimedia.org/wiki/File:Moscow,_Arbat_53,_Kamaz-65115,_Dec_2026_01.jpg
+s002.jpg — уменьшенная версия шириной 1280 пикселей
+https://commons.wikimedia.org/wiki/File:Moscow,_Tenet_Plus_L6,_Dec_2026_04.jpg
+

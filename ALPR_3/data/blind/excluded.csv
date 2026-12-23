@@ -1,0 +1,7 @@
+﻿file,index,member,reason
+images/235.jpg,170,test/images/235.bmp,Неоднозначная первая буква после цифр
+images/21035.jpg,182,test/images/21035.jpg,Размыт код региона
+images/8631.jpg,189,test/images/8631.jpg,"Загрязнение номера, неясен код региона"
+images/7772.jpg,207,test/images/7772.jpg,Размыта последняя буква серии
+images/4175.jpg,215,test/images/4175.jpg,Неясна последняя цифра региона
+images/507.jpg,231,test/images/507.bmp,Повтор файла из кадра 202. Повтор номера из кадра 202

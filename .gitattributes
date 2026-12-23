@@ -1,0 +1,8 @@
+* -text
+*.png binary
+*.jpg binary
+*.ico binary
+*.onnx binary
+*.docx binary
+*.pdf binary
+*.pptx binary

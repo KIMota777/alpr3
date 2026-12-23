@@ -1,0 +1,13 @@
+﻿file,index,member,reason
+images/22720.jpg,19,test/images/22720.jpg,Неясны серия и код региона
+images/16102.jpg,24,test/images/16102.jpg,Пересвет первой буквы и серии
+images/20580.jpg,41,test/images/20580.bmp,Неясны серия и код региона
+images/16707.jpg,42,test/images/16707.jpg,Неясен код региона
+images/23952.jpg,46,test/images/23952.jpg,Неясна первая буква после цифр
+images/20743.jpg,67,test/images/20743.jpg,Неясна первая буква после цифр
+images/12828.jpg,80,test/images/12828.bmp,Загрязнение последней буквы серии
+images/15450.jpg,82,test/images/15450.bmp,Размытие и пересвет
+images/6594.jpg,96,test/images/6594.bmp,Смазана первая буква
+images/15884.jpg,103,test/images/15884.bmp,Транзитный знак другого формата
+images/21901.jpg,116,test/images/21901.jpg,Нечитаемый номер
+images/16257.jpg,151,test/images/16257.jpg,Неясен код региона
