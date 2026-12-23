@@ -103,8 +103,10 @@ internal sealed class Recognition : IDisposable {
         data.Remove("image"); data.Remove("original");
         foreach(object item in (System.Collections.IEnumerable)data["vehicles"]) {
             var car=(Map)item;
+            car.Remove("score");
             r.Cars.Add(car);
             var plate=car["plate"] as Map;
+            if(plate!=null) plate.Remove("score");
             BitmapImage crop=null;
             if (plate!=null && plate.ContainsKey("crop")) {
                 crop=Bitmap(Unpack((string)plate["crop"]),0);
@@ -220,7 +222,6 @@ internal sealed class Desktop {
             string[] paths=e.Data.GetData(DataFormats.FileDrop) as string[];
             if(!busy && paths!=null && paths.Length>0) await Load(paths[0]);
         };
-        Get<Grid>("CarTrack").SizeChanged+=delegate {Bars();};
         SetBusy(true);
         Show("Measurements",false);Show("PlateLine",false);Show("Missing",false);
     }
@@ -406,7 +407,7 @@ internal sealed class Desktop {
             plate==null?"Попробуйте другой ракурс или выберите другую машину.":
             valid?"Сверьте номер и регион с фотографией.":
             Value(plate,"decision")=="small"?"Номер слишком мелкий. Выберите более крупный снимок.":
-            "Номер не подтверждён. Сверьте обе части по фото или попробуйте другой режим.");
+            "Не удалось подтвердить номер. Проверьте фото или выберите другой кадр.");
         Show("Measurements",n>0);
         if(n==0)return;
         string size="—";
@@ -415,26 +416,14 @@ internal sealed class Desktop {
             size=((int)box[2]-(int)box[0])+" × "+((int)box[3]-(int)box[1])+" пикс.";
         }
         Set("Size",size);
-        Set("RawMain",OrDash(Value(plate,"raw_main")));
-        Set("RawRegion",OrDash(Value(plate,"raw_region")));
+        Set("RawMain",valid?OrDash(Value(plate,"raw_main")):"—");
+        Set("RawRegion",valid?OrDash(Value(plate,"raw_region")):"—");
         Txt("RawMain").ToolTip=Txt("RawMain").Text;
         Txt("RawRegion").ToolTip=Txt("RawRegion").Text;
         Set("Rectified",Value(plate,"rectified")==""?"—":Convert.ToBoolean(plate["rectified"])?"Да":"Нет");
         Set("Votes",OrDash(Value(plate,"matches")));
         bool measured=engine=="easyocr" && Value(plate,"score_ocr")!="";
         Set("OcrScore",measured?Convert.ToDouble(plate["score_ocr"]).ToString("0.000", System.Globalization.CultureInfo.GetCultureInfo("ru-RU")):"—");
-        Bars();
-    }
-
-    void Bars(){
-        if(current==null || current.Cars.Count<=carIndex)return;
-        var car=current.Cars[carIndex];
-        var plate=car["plate"] as Map;
-        double a=Convert.ToDouble(car["score"]), b=plate==null?0:Convert.ToDouble(plate["score"]);
-        Set("CarScore",a.ToString("P1"));
-        Set("PlateScore",plate==null?"—":b.ToString("P1"));
-        Get<Border>("CarBar").Width=Get<Grid>("CarTrack").ActualWidth*a;
-        Get<Border>("PlateBar").Width=Get<Grid>("CarTrack").ActualWidth*b;
     }
 
 
@@ -522,6 +511,11 @@ internal sealed class Desktop {
         var data=new JavaScriptSerializer().Deserialize<Map>(json);
         if(Value(data,"engine")!=engine || !data.ContainsKey("vehicles") || json.Contains("base64,"))
             throw new Exception("JSON export "+engine);
+        foreach(Map car in (System.Collections.IEnumerable)data["vehicles"]) {
+            var plate=car["plate"] as Map;
+            if(car.ContainsKey("score") || (plate!=null && plate.ContainsKey("score")))
+                throw new Exception("Detector scores in desktop export");
+        }
         using(var stream=File.OpenRead(prefix+".jpg")) {
             var image=new JpegBitmapDecoder(stream,BitmapCreateOptions.None,BitmapCacheOption.OnLoad).Frames[0];
             if(image.PixelWidth!=current.Width || image.PixelHeight!=current.Height)
@@ -536,8 +530,8 @@ internal sealed class Desktop {
         if(plate==null || !plate.ContainsKey("raw_main") || !plate.ContainsKey("raw_region")
             || !plate.ContainsKey("rectified") || !plate.ContainsKey("matches") || !plate.ContainsKey("decision")
             || (Get<DockPanel>("ScoreLine").Visibility==Visibility.Visible)!=(expected=="easyocr")
-            || Txt("RawMain").Text!=OrDash(Value(plate,"raw_main"))
-            || Txt("RawRegion").Text!=OrDash(Value(plate,"raw_region"))
+            || Txt("RawMain").Text!=(currentText.Length>=8?OrDash(Value(plate,"raw_main")):"—")
+            || Txt("RawRegion").Text!=(currentText.Length>=8?OrDash(Value(plate,"raw_region")):"—")
             || Txt("Votes").Text!=OrDash(Value(plate,"matches"))
             || currentText!=Value(plate,"text"))
             throw new Exception("OCR fields "+expected+" "+file);
@@ -580,6 +574,23 @@ internal sealed class Desktop {
         SelectCar(1);
         if(carIndex!=1)throw new Exception("Car change");
         await Snapshot("window-other");
+        previous=current;
+        string white=examples.Single(f=>Path.GetFileName(f)=="white.jpg");
+        await Load(white);
+        CheckResult(previous,white,"easyocr");
+        if (current.Cars.Count!=2 || (current.Cars[0]["plate"] as Map)["text"].ToString()!="А451СО797")
+            throw new Exception("Unexpected white car recognition");
+        await Snapshot("window-white");
+        CheckExport("-white");
+        previous=current;
+        string dirty=Path.Combine(home,"demo","11987.jpg");
+        await Load(dirty);
+        CheckResult(previous,dirty,"easyocr");
+        if (currentText!="" || Btn("Copy").IsEnabled || Txt("RawMain").Text!="—" ||
+            Txt("RawRegion").Text!="—" || Value(current.Cars[0]["plate"] as Map,"decision")!="reject")
+            throw new Exception("Unconfirmed reading in UI");
+        await Snapshot("window-dirty");
+        CheckExport("-dirty");
         win.Width=900;win.Height=610;
         previous=current;
         await Load(examples[5]);

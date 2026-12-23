@@ -182,3 +182,11 @@ https://commons.wikimedia.org/wiki/File:Moscow,_Arbat_53,_Kamaz-65115,_Dec_2026_
 s002.jpg — уменьшенная версия шириной 1280 пикселей
 https://commons.wikimedia.org/wiki/File:Moscow,_Tenet_Plus_L6,_Dec_2026_04.jpg
 
+
+Дополнительный пример загрязнённой таблички, demo/11987.jpg.
+Оригинал test/images/11987.jpg из AUTO.RIA Numberplate Options Dataset,
+© 2018–2024 ARS Online OU. CC BY 4.0. Файл сохранён без изменений.
+На слайде использован увеличенный фрагмент с номером.
+https://huggingface.co/datasets/str2hex/Car_plate_detecting_dataset/tree/b31c638b8278d18b715a1694b4d2cf2a0388ff15
+https://creativecommons.org/licenses/by/4.0/
+См. data/newtest/excluded.csv. Не включён в расчёт метрик из-за нечитаемых букв.
